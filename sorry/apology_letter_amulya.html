@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blush:#fdf0f0;--rose:#e8a0a0;--deep-rose:#c25c6e;--crimson:#8f1f34;
+  --parchment:#fef9f5;--text-dark:#2e1018;--text-mid:#6b3040;--text-light:#a86070;
+}
+body{
+  min-height:100vh;
+  font-family:'Lato',sans-serif;
+  background:var(--parchment);
+  background-image:
+    radial-gradient(ellipse at 15% 40%,rgba(240,170,170,.15) 0%,transparent 60%),
+    radial-gradient(ellipse at 85% 15%,rgba(210,130,130,.11) 0%,transparent 55%),
+    radial-gradient(ellipse at 60% 90%,rgba(250,195,195,.13) 0%,transparent 50%);
+  color:var(--text-dark);overflow-x:hidden;
+}
+.petals-container{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{position:absolute;top:-40px;opacity:0;animation:fallPetal linear infinite;user-select:none}
+@keyframes fallPetal{
+  0%{transform:translateY(0) rotate(0deg) translateX(0);opacity:0}
+  10%{opacity:.55}90%{opacity:.3}
+  100%{transform:translateY(110vh) rotate(380deg) translateX(50px);opacity:0}
+}
+.music-btn{
+  position:fixed;top:1.1rem;right:1.3rem;z-index:100;
+  background:rgba(255,255,255,.72);border:1px solid var(--rose);border-radius:50%;
+  width:42px;height:42px;font-size:1.15rem;color:var(--deep-rose);cursor:pointer;
+  backdrop-filter:blur(6px);transition:background .3s,transform .2s;
+  display:flex;align-items:center;justify-content:center
+}
+.music-btn:hover{background:#f9dcdc;transform:scale(1.1)}
+.music-btn.playing{background:#f9dcdc;animation:pulseMusic 1.8s ease-in-out infinite}
+@keyframes pulseMusic{0%,100%{box-shadow:0 0 0 0 rgba(194,92,110,.32)}50%{box-shadow:0 0 0 10px rgba(194,92,110,0)}}
+main.card{
+  position:relative;z-index:10;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;padding:3rem 1rem
+}
+.card-inner{
+  background:rgba(255,252,250,.9);
+  border:1px solid rgba(200,148,148,.22);border-radius:3px;
+  max-width:660px;width:100%;padding:3.5rem 3rem;text-align:center;
+  box-shadow:0 6px 38px rgba(160,80,90,.09),0 1px 5px rgba(180,100,110,.06),
+             inset 0 0 48px rgba(255,238,238,.35);
+  backdrop-filter:blur(12px)
+}
+.top-ornament{display:flex;align-items:center;justify-content:center;gap:.9rem;margin-bottom:1.7rem}
+.heart-sm{color:var(--rose);font-size:.9rem;animation:heartbeat 2.6s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.28)}}
+.line-ornament{display:block;width:88px;height:1px;background:linear-gradient(to right,transparent,var(--rose),transparent)}
+.label{
+  font-family:'Lato',sans-serif;font-weight:300;font-size:.7rem;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--text-light);margin-bottom:1.1rem
+}
+.title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(2.4rem,7vw,3.7rem);line-height:1.15;color:var(--text-dark);margin-bottom:1.7rem
+}
+.title em{font-style:italic;color:var(--deep-rose)}
+.name-highlight{
+  display:block;font-size:clamp(1.5rem,4vw,2rem);
+  color:var(--crimson);letter-spacing:.04em;margin-top:.3rem;opacity:.85
+}
+.divider{width:50px;height:1px;background:var(--rose);margin:0 auto 2rem;opacity:.65}
+.message-wrap{min-height:110px;margin-bottom:0;display:inline-block;text-align:left;width:100%}
+.message{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+  font-size:1.16rem;line-height:1.9;color:var(--text-mid);display:inline
+}
+.cursor{
+  display:inline-block;color:var(--deep-rose);font-size:1.2rem;
+  animation:blink .9s step-end infinite;margin-left:2px
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.extras{opacity:0;transition:opacity .9s ease}
+.extras.visible{opacity:1}
+.quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;
+  color:var(--text-light);border-left:2px solid var(--rose);
+  padding:.65rem 1.1rem;margin:2rem 0 1.7rem;text-align:left;line-height:1.85
+}
+.closing{
+  font-family:'Lato',sans-serif;font-weight:300;font-size:.95rem;
+  line-height:1.95;color:var(--text-mid);text-align:left;margin-bottom:1.8rem
+}
+.closing em{color:var(--deep-rose);font-style:italic}
+.closing strong{color:var(--crimson);font-weight:400}
+.signature{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.12rem;color:var(--text-light);margin-bottom:2.5rem;text-align:right
+}
+.forgive-btn{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--deep-rose),var(--crimson));
+  color:#fff;border:none;border-radius:2px;font-family:'Lato',sans-serif;
+  font-weight:400;font-size:.87rem;letter-spacing:.13em;text-transform:uppercase;
+  padding:.95rem 2.9rem;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .3s;box-shadow:0 4px 20px rgba(143,31,52,.32)
+}
+.forgive-btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);opacity:0;transition:opacity .25s}
+.forgive-btn:hover{transform:translateY(-2px);box-shadow:0 9px 30px rgba(143,31,52,.42)}
+.forgive-btn:hover::after{opacity:1}
+.forgive-btn:active{transform:translateY(0)}
+.forgiven-overlay{
+  position:fixed;inset:0;z-index:200;background:rgba(40,8,14,.62);
+  backdrop-filter:blur(9px);display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .5s ease;padding:1rem
+}
+.forgiven-overlay.active{opacity:1;pointer-events:all}
+.forgiven-card{
+  background:var(--parchment);border:1px solid rgba(200,148,148,.28);border-radius:3px;
+  padding:3.5rem 2.6rem;max-width:500px;width:100%;text-align:center;position:relative;
+  box-shadow:0 22px 65px rgba(90,15,25,.28);
+  animation:scaleIn .5s cubic-bezier(.175,.885,.32,1.275) forwards;transform:scale(.85)
+}
+@keyframes scaleIn{to{transform:scale(1)}}
+.burst-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:3px}
+.burst-heart{
+  position:absolute;animation:floatUp 1.7s ease-out forwards;opacity:1;bottom:25%
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.5) rotate(0deg);opacity:1}
+  100%{transform:translateY(-230px) scale(1.4) rotate(28deg);opacity:0}
+}
+.forgiven-label{
+  font-family:'Lato',sans-serif;font-weight:300;font-size:.68rem;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--text-light);margin-bottom:.9rem
+}
+.forgiven-title{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(1.8rem,5vw,2.55rem);color:var(--text-dark);line-height:1.22;margin-bottom:.5rem
+}
+.forgiven-name{color:var(--deep-rose);font-style:italic}
+.forgiven-body{
+  font-family:'Lato',sans-serif;font-weight:300;font-size:.92rem;
+  line-height:1.88;color:var(--text-mid);margin:1.2rem 0 2rem
+}
+.close-btn{
+  background:none;border:1px solid var(--rose);color:var(--text-light);
+  font-family:'Lato',sans-serif;font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;
+  padding:.65rem 1.85rem;border-radius:2px;cursor:pointer;transition:background .25s,color .25s
+}
+.close-btn:hover{background:#f9dcdc;color:var(--crimson)}
+.fade-in-up{opacity:0;transform:translateY(18px);animation:fadeInUp .75s ease forwards}
+@keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+  .card-inner{padding:2.4rem 1.4rem}
+  .forgiven-card{padding:2.4rem 1.4rem}
+}
+</style>
+</head>
+<body>
+<div class="petals-container" id="petals"></div>
+<button class="music-btn" id="musicToggle" title="Toggle background music">♪</button>
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg"/>
+</audio>
+
+<main class="card">
+  <div class="card-inner">
+    <div class="top-ornament">
+      <span class="heart-sm">♡</span>
+      <span class="line-ornament"></span>
+      <span class="heart-sm">♡</span>
+    </div>
+
+    <p class="label fade-in-up" style="animation-delay:.3s">A letter written with trembling hands</p>
+
+    <h1 class="title fade-in-up" style="animation-delay:.6s">
+      I'm <em>so</em> sorry,<br/>
+      <span class="name-highlight">Amulya.</span>
+    </h1>
+
+    <div class="divider fade-in-up" style="animation-delay:.9s"></div>
+
+    <div class="message-wrap fade-in-up" style="animation-delay:1.2s">
+      <p class="message" id="typedMessage"></p>
+      <span class="cursor" id="cursor">|</span>
+    </div>
+
+    <div class="extras" id="extras">
+      <blockquote class="quote fade-in-up">
+        "Amulya your name itself means priceless. And yesterday,<br/>
+        I treated something priceless like it could wait. It can't.<br/>
+        <em>You</em> can't."
+      </blockquote>
+
+      <p class="closing fade-in-up">
+        You didn't deserve what happened yesterday. Not one bit of it.
+        You carry so much warmth in you notice when others are hurting
+        before they even say a word. And somehow, the one person who should
+        have seen <em>you</em> yesterday... didn't. That was me. I'm ashamed of that.<br/><br/>
+        I'm not asking you to forget. I'm asking you to let me <em>show</em> you
+        not through words, but through the quiet, steady way I'll love you
+        from this moment forward. <strong>You are the most real thing in my life, Amulya.</strong>
+        And I refuse to be careless with something that matters this much.
+      </p>
+
+      <div class="signature fade-in-up">
+        Yours, always and without condition ❤️
+      </div>
+
+      <button class="forgive-btn fade-in-up" id="forgiveBtn">
+        Forgive Me ❤️
+      </button>
+    </div>
+  </div>
+</main>
+
+<div class="forgiven-overlay" id="forgivenOverlay">
+  <div class="forgiven-card">
+    <div class="burst-hearts" id="burstHearts"></div>
+    <div class="forgiven-text">
+      <p class="forgiven-label">Thank you, from the deepest part of me</p>
+      <h2 class="forgiven-title">
+        <span class="forgiven-name">Amulya,</span><br/>you just gave me<br/>the world back. ✨
+      </h2>
+      <p class="forgiven-body">
+        I will carry this moment with me every single day <br/>
+        as a reminder of what I almost lost,<br/>
+        and what I will spend a lifetime protecting.<br/><br/>
+        I love you more than I will ever find words for.
+      </p>
+      <button class="close-btn" id="closeOverlay">Close ✕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const petalsC = document.getElementById('petals');
+const petalSymbols = ['🌸','🌺','❤️','🌹','💗','✿','♡','💕'];
+function spawnPetal(){
+  const el = document.createElement('span');
+  el.classList.add('petal');
+  el.textContent = petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
+  el.style.left = Math.random()*100+'vw';
+  el.style.fontSize = (.75+Math.random()*.85)+'rem';
+  const dur = 7+Math.random()*9;
+  el.style.animationDuration = dur+'s';
+  el.style.animationDelay = (Math.random()*2)+'s';
+  petalsC.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+3)*1000);
+}
+for(let i=0;i<16;i++) setTimeout(spawnPetal,i*450);
+setInterval(spawnPetal,1300);
+
+const typeText =
+  "Amulya, I have been sitting with this since yesterday replaying every moment, " +
+  "every word, every silence I should have filled with kindness instead. " +
+  "The truth is simple and it hurts: I was wrong. " +
+  "Not in a way I can explain away, but in a way that I have to own fully. " +
+  "You gave me your trust, your softness, your presence" +
+  "and I did not honour that the way you deserved.";
+
+const msgEl = document.getElementById('typedMessage');
+const curEl  = document.getElementById('cursor');
+const extras = document.getElementById('extras');
+let idx = 0;
+
+function type(){
+  if(idx < typeText.length){
+    msgEl.textContent += typeText.charAt(idx++);
+    setTimeout(type, 26 + Math.random()*18);
+  } else {
+    curEl.style.animation='none';curEl.style.opacity='0';
+    setTimeout(()=>extras.classList.add('visible'),600);
+  }
+}
+setTimeout(type,1900);
+
+const musicBtn  = document.getElementById('musicToggle');
+const bgMusic   = document.getElementById('bgMusic');
+let   playing   = false;
+bgMusic.volume  = 0.32;
+musicBtn.addEventListener('click',()=>{
+  if(playing){ bgMusic.pause(); musicBtn.classList.remove('playing'); }
+  else { bgMusic.play().catch(()=>{}); musicBtn.classList.add('playing'); }
+  playing=!playing;
+});
+
+const forgiveBtn = document.getElementById('forgiveBtn');
+const overlay    = document.getElementById('forgivenOverlay');
+const closeBtn   = document.getElementById('closeOverlay');
+const burst      = document.getElementById('burstHearts');
+const emojis     = ['❤️','💕','💖','🌹','💗','💓','✨','🌸','💝'];
+let   burstInt;
+
+function launchHearts(){
+  burst.innerHTML='';
+  for(let i=0;i<24;i++){
+    setTimeout(()=>{
+      const h=document.createElement('span');
+      h.classList.add('burst-heart');
+      h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      h.style.left=(8+Math.random()*84)+'%';
+      h.style.bottom=(8+Math.random()*18)+'%';
+      h.style.fontSize=(.85+Math.random()*1.1)+'rem';
+      h.style.animationDelay=(Math.random()*.7)+'s';
+      h.style.animationDuration=(1.2+Math.random()*.9)+'s';
+      burst.appendChild(h);
+      setTimeout(()=>h.remove(),2600);
+    },i*75);
+  }
+}
+
+forgiveBtn.addEventListener('click',()=>{
+  overlay.classList.add('active');
+  launchHearts();
+  burstInt=setInterval(launchHearts,2400);
+});
+
+function closeOverlay(){
+  overlay.classList.remove('active');
+  clearInterval(burstInt);
+}
+closeBtn.addEventListener('click',closeOverlay);
+overlay.addEventListener('click',e=>{ if(e.target===overlay) closeOverlay(); });
+</script>
+</body>
+</html>
